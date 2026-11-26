@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Campus Maintenance Requests</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand">
+      <span class="brand-mark">ICT251</span>
+      <span class="brand-name">Campus Maintenance Requests</span>
+    </div>
+    <nav aria-label="Main navigation">
+      <a href="#home">Home</a>
+      <a href="#manage">Manage Records</a>
+      <a href="#about">About</a>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <section id="home" class="hero">
+      <p class="eyebrow">Mulungushi University · Campus Facilities</p>
+      <h2>Report and track campus faults in one place</h2>
+      <p class="lead">Report broken lights, leaking taps, damaged furniture and other campus issues. Follow each request from Pending to Completed.</p>
+      <div class="hero-actions">
+        <a class="btn primary" href="#manage">Report a new issue</a>
+        <a class="btn ghost" href="#manage">Browse all requests</a>
+      </div>
+      <div class="stats" aria-label="Request summary">
+        <div class="stat"><span class="stat-label">Total</span><strong id="stat-total">0</strong></div>
+        <div class="stat"><span class="stat-label">Pending</span><strong id="stat-pending">0</strong></div>
+        <div class="stat"><span class="stat-label">In progress</span><strong id="stat-progress">0</strong></div>
+        <div class="stat"><span class="stat-label">Completed</span><strong id="stat-completed">0</strong></div>
+      </div>
+    </section>
+
+    <section id="manage" class="card">
+      <h2>Manage Records</h2>
+
+      <div id="message" class="message" role="status" aria-live="polite" hidden></div>
+
+      <div class="panel">
+        <h3 id="form-heading">Add a request</h3>
+        <form id="record-form" novalidate>
+          <input type="hidden" id="record-id">
+          <div class="form-grid">
+            <div class="field">
+              <label for="title">Title</label>
+              <input id="title" name="title" type="text" autocomplete="off" placeholder="e.g. Broken light in Room B12">
+            </div>
+            <div class="field">
+              <label for="category">Category</label>
+              <input id="category" name="category" type="text" list="category-options" autocomplete="off" placeholder="e.g. Electrical">
+              <datalist id="category-options">
+                <option value="Electrical"></option>
+                <option value="Plumbing"></option>
+                <option value="Furniture"></option>
+              </datalist>
+            </div>
+          </div>
+          <div class="field">
+            <label for="description">Description</label>
+            <textarea id="description" name="description" rows="3" placeholder="Describe the problem and its location"></textarea>
+          </div>
+          <div class="field">
+            <label for="status">Status</label>
+            <select id="status" name="status">
+              <option value="Pending">Pending</option>
+              <option value="In progress">In progress</option>
+              <option value="Completed">Completed</option>
+            </select>
+          </div>
+          <div class="button-row">
+            <button type="submit" id="save-button" class="btn primary">Add record</button>
+            <button type="button" id="cancel-button" class="btn" hidden>Cancel edit</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="panel">
+        <h3>Records</h3>
+        <div class="form-grid">
+          <div class="field">
+            <label for="search">Search by title</label>
+            <input id="search" type="search" autocomplete="off" placeholder="Type to search">
+          </div>
+          <div class="field">
+            <label for="status-filter">Filter by status</label>
+            <select id="status-filter">
+              <option value="">All statuses</option>
+              <option value="Pending">Pending</option>
+              <option value="In progress">In progress</option>
+              <option value="Completed">Completed</option>
+            </select>
+          </div>
+        </div>
+        <p id="count" class="count" aria-live="polite"></p>
+        <ul id="record-list" class="record-list"></ul>
+      </div>
+
+      <section id="details" class="details" hidden aria-labelledby="details-heading">
+        <h3 id="details-heading">Request details</h3>
+        <dl id="details-body"></dl>
+        <button type="button" id="close-details" class="btn">Close details</button>
+      </section>
+    </section>
+
+    <section id="about" class="card">
+      <h2>About</h2>
+      <p><strong>Project name:</strong> Campus Maintenance Requests</p>
+      <p><strong>Student name:</strong> Haggai Change</p>
+      <p><strong>Student number:</strong>202510305</p>
+      <p>This version (Activity 6) uses browser demonstration data stored with localStorage. Records stay in this browser only and will not appear on other devices. Shared records are introduced in Activity 8.</p>
+      <p><strong>How to use:</strong> Fill in the form to add a request. Use View, Edit or Delete on any record. Use the search box and status filter to find requests.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>ICT251 Activity 6 · Mulungushi University</p>
+  </footer>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
